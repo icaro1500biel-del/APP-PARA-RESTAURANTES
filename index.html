@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d94b35">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>RESTAURANTE 🍽️</title>
+
+<style>
+:root{--red:#d94b35;--ink:#262421;--muted:#77736d;--cream:#faf7f1;--line:#e9e2d8;--green:#39815b;--gold:#e2a93b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1160px)/2));position:sticky;top:0;z-index:3}
+.brand{font-weight:850;font-size:21px;letter-spacing:-.7px}
+.brand b{color:var(--red)}
+.brand small{font-size:11px;color:var(--muted);font-weight:500;display:block;letter-spacing:.2px}
+.nav{display:flex;gap:8px}
+.nav button{background:transparent;color:var(--muted);padding:10px 14px;border-radius:9px;font-weight:650}
+.nav button.active{background:#fff0eb;color:var(--red)}
+main{max-width:1160px;margin:28px auto;padding:0 20px}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.heading h1{margin:0;font-size:28px;letter-spacing:-.8px}
+.heading p{margin:4px 0 0;color:var(--muted)}
+.badge{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:20px;font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.85fr);gap:20px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 3px 12px #34241408}
+.panel h2{font-size:17px;margin:0 0 15px}
+.field{display:flex;gap:10px;margin-bottom:16px}
+.field input,.field select,.search{border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff;min-width:0}
+.field input{flex:1}
+.field select{width:140px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px;font-weight:750}
+.section-title span{font-size:12px;color:var(--muted);font-weight:500}
+.categories{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.chip{padding:7px 12px;background:#f5f2ed;border-radius:20px;color:#625e58;font-size:13px}
+.chip.active{background:#fff0eb;color:var(--red);font-weight:700}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;gap:12px;align-items:flex-start;transition:.15s}
+.item:hover{border-color:#d9cfc2;box-shadow:0 4px 14px #3424140f}
+.item-img{width:64px;height:64px;border-radius:11px;background:linear-gradient(135deg,#fff0eb,#fde8d8);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;position:relative}
+.item-img .tag{position:absolute;top:-6px;left:-6px;font-size:9px;font-weight:800;padding:3px 6px;border-radius:8px;background:var(--gold);color:#fff;letter-spacing:.3px;text-transform:uppercase}
+.item-img .tag.new{background:var(--green)}
+.item-img .tag.veg{background:#4c9a5e}
+.item-body{flex:1;min-width:0}
+.item h3{font-size:14px;margin:0 0 2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.item h3 .qty-badge{background:#fff0eb;color:var(--red);font-size:11px;font-weight:800;padding:1px 6px;border-radius:10px}
+.item p{font-size:12px;color:var(--muted);margin:0;line-height:1.35}
+.price-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.price{font-weight:750;font-size:14px}
+.price-old{font-size:12px;color:#aaa;text-decoration:line-through}
+.item-actions{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}
+.add{width:34px;height:34px;border-radius:9px;background:#fff0eb;color:var(--red);font-size:21px;font-weight:600;transition:.15s}
+.add:hover{background:var(--red);color:#fff}
+.qty-mini{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.qty-mini button{width:22px;height:22px;border-radius:6px;background:#f5f2ed;font-size:14px;line-height:1}
+.cartline{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f0ece6;gap:8px}
+.cartline strong{font-size:13px}
+.cartline small{display:block;color:var(--muted);font-size:12px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:25px;height:25px;border-radius:7px;background:#f5f2ed}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:17px 0}
+.note{width:100%;resize:vertical;min-height:64px;border:1px solid var(--line);border-radius:9px;padding:10px;margin:0 0 12px}
+.primary{width:100%;background:var(--red);color:white;border-radius:10px;padding:13px;font-weight:750}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.empty{color:#999;text-align:center;padding:30px 10px;font-size:13px}
+.orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.order{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
+.order-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.order-head strong{font-size:16px}
+.status{font-size:11px;font-weight:750;padding:5px 8px;border-radius:20px;background:#fff3dc;color:#a36d08}
+.status.ready{background:#e8f5ed;color:var(--green)}
+.order-meta{font-size:12px;color:var(--muted);margin-bottom:12px}
+.order-items{font-size:13px;line-height:1.8}
+.order-note{background:#faf7f1;padding:8px;border-radius:7px;font-size:12px;margin:10px 0;color:#655f56}
+.order-total{font-weight:800;margin:12px 0}
+.order button{width:100%;padding:10px;border-radius:9px;background:var(--green);color:white;font-weight:700}
+.order button:disabled{background:#e8f5ed;color:var(--green)}
+.empty-orders{grid-column:1/-1;padding:55px;text-align:center;background:white;border:1px solid var(--line);border-radius:14px;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:20px;background:#25231f;color:white;padding:13px 18px;border-radius:11px;box-shadow:0 8px 30px #0003;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:5}
+.toast.show{opacity:1;transform:translateY(0)}
+.hidden{display:none!important}
+.footer{text-align:center;color:#999;font-size:12px;margin:25px 0 18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.orders{grid-template-columns:repeat(2,minmax(0,1fr))}.heading h1{font-size:24px}}
+@media(max-width:540px){.top{padding:0 14px}.brand{font-size:18px}.nav button{padding:9px 10px;font-size:13px}main{padding:0 13px;margin-top:20px}.heading{align-items:flex-start;gap:8px;flex-direction:column}.menu{grid-template-columns:1fr}.orders{grid-template-columns:1fr}.field select{width:115px}.panel{padding:15px}}
+</style>
+</head>
+
+<body>
+<header class="top">
+  <div class="brand">🍽️ RESTAURANTE<small>Pedidos da casa</small></div>
+  <nav class="nav">
+    <button id="tab-waiter" class="active" onclick="showTab('waiter')">Garçom</button>
+    <button id="tab-kitchen" onclick="showTab('kitchen')">Cozinha <span id="pending-count"></span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="waiter">
+    <div class="heading">
+      <div><h1>Novo pedido</h1><p>Monte o pedido e envie para a cozinha.</p></div>
+      <div class="badge">🟢 Salão aberto</div>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <h2>1. Identifique a mesa</h2>
+        <div class="field">
+          <input id="table" placeholder="Ex.: Mesa 4" maxlength="30">
+          <select id="server">
+            <option value="">Garçom</option>
+            <option>Cozinheiro</option>
+          </select>
+        </div>
+        <div class="section-title">2. Cardápio <span>Toque em + para adicionar</span></div>
+        <div class="categories" id="categories"></div>
+        <div class="menu" id="menu"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Resumo do pedido</h2>
+        <div id="cart"><div class="empty">Seu pedido ainda está vazio.<br>Adicione itens do cardápio.</div></div>
+        <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+        <textarea id="note" class="note" placeholder="Observações (ex.: sem cebola, bem passada…)"></textarea>
+        <button class="primary" id="send" onclick="sendOrder()" disabled>Enviar pedido para cozinha →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="kitchen" class="hidden">
+    <div class="heading">
+      <div><h1>Painel da cozinha</h1><p>Acompanhe os pedidos e avise quando estiverem prontos.</p></div>
+      <div class="badge" id="kitchen-summary">0 pedidos</div>
+    </div>
+    <div id="orders" class="orders"></div>
+  </section>
+
+  <div class="footer">Forno — sistema de pedidos · Os pedidos ficam salvos neste dispositivo</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const menuItems=[
+  {name:'Margherita',desc:'Molho da casa, muçarela, tomate e manjericão',price:42,oldPrice:48,cat:'Pizzas',emoji:'🍕',tag:'veg'},
+  {name:'Calabresa',desc:'Calabresa, cebola roxa e orégano',price:46,cat:'Pizzas',emoji:'🍕'},
+  {name:'Quatro queijos',desc:'Muçarela, gorgonzola, parmesão e catupiry',price:52,cat:'Pizzas',emoji:'🍕',tag:'pop'},
+  {name:'Frango com catupiry',desc:'Frango temperado e catupiry cremoso',price:49,cat:'Pizzas',emoji:'🍕'},
+  {name:'Portuguesa',desc:'Presunto, ovo, cebola, azeitona e muçarela',price:48,cat:'Pizzas',emoji:'🍕'},
+  {name:'Pepperoni',desc:'Pepperoni artesanal e muçarela',price:54,oldPrice:59,cat:'Pizzas',emoji:'🍕',tag:'new'},
+  {name:'Fritas',desc:'Porção crocante com sal da casa',price:24,cat:'Entradas',emoji:'🍟'},
+  {name:'Bruschetta',desc:'Tomate, manjericão e pão tostado',price:22,cat:'Entradas',emoji:'🥖',tag:'veg'},
+  {name:'Refrigerante lata',desc:'Coca-Cola, Guaraná ou Sprite · 350 ml',price:7,cat:'Bebidas',emoji:'🥤'},
+  {name:'Água',desc:'Com ou sem gás · 500 ml',price:5,cat:'Bebidas',emoji:'💧'},
+  {name:'Tiramisu',desc:'Creme de mascarpone e café',price:19,cat:'Sobremesas',emoji:'🍰',tag:'pop'},
+  {name:'Brownie',desc:'Brownie de chocolate com sorvete',price:21,cat:'Sobremesas',emoji:'🍫',tag:'new'}
+];
+
+let cart={},category='Todos',orders=[];
+try{orders=JSON.parse(localStorage.getItem('forno-orders')||'[]')}catch(e){}
+
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+function renderCategories(){
+  let cats=['Todos',...new Set(menuItems.map(x=>x.cat))];
+  document.getElementById('categories').innerHTML=cats.map(c=>
+    `<button class="chip ${c===category?'active':''}" onclick="category='${c}';renderCategories();renderMenu()">${c}</button>`
+  ).join('');
+}
+
+function renderMenu(){
+  document.getElementById('menu').innerHTML=menuItems
+    .filter(x=>category==='Todos'||x.cat===category)
+    .map(x=>{
+      let q=cart[x.name]||0;
+      let tagHtml=x.tag?`<span class="tag ${x.tag==='new'?'new':x.tag==='veg'?'veg':''}">${x.tag==='pop'?'Mais pedido':x.tag==='new'?'Novo':'Vegetariano'}</span>`:'';
+      return `<article class="item">
+        <div class="item-img">${x.emoji}${tagHtml}</div>
+        <div class="item-body">
+          <h3>${x.name} ${q?`<span class="qty-badge">${q}×</span>`:''}</h3>
+          <p>${x.desc}</p>
+          <div class="price-row">
+            <span class="price">${brl(x.price)}</span>
+            ${x.oldPrice?`<span class="price-old">${brl(x.oldPrice)}</span>`:''}
+          </div>
+        </div>
+        <div class="item-actions">
+          <button class="add" aria-label="Adicionar ${x.name}" onclick="addItem('${x.name}')">+</button>
+          ${q?`<div class="qty-mini"><button onclick="changeQty('${x.name}',-1)">−</button>${q}<button onclick="changeQty('${x.name}',1)">+</button></div>`:''}
+        </div>
+      </article>`;
+    }).join('');
+}
+
+function addItem(name){
+  cart[name]=(cart[name]||0)+1;
+  renderMenu();
+  renderCart();
+}
+
+function changeQty(name,d){
+  cart[name]=(cart[name]||0)+d;
+  if(cart[name]<=0)delete cart[name];
+  renderMenu();
+  renderCart();
+}
+
+function renderCart(){
+  let entries=Object.entries(cart);
+  document.getElementById('cart').innerHTML=entries.length
+    ?entries.map(([name,q])=>{
+      let x=menuItems.find(i=>i.name===name);
+      return `<div class="cartline">
+        <div><strong>${name}</strong><small>${brl(x.price)} cada</small></div>
+        <div class="qty">
+          <button onclick="changeQty('${name}',-1)">−</button>
+          <b>${q}</b>
+          <button onclick="changeQty('${name}',1)">+</button>
+        </div>
+      </div>`;
+    }).join('')
+    :'<div class="empty">Seu pedido ainda está vazio.<br>Adicione itens do cardápio.</div>';
+
+  document.getElementById('total').textContent=brl(
+    entries.reduce((s,[n,q])=>s+menuItems.find(i=>i.name===n).price*q,0)
+  );
+  document.getElementById('send').disabled=!entries.length;
+}
+
+function sendOrder(){
+  let table=document.getElementById('table').value.trim();
+  if(!table){
+    document.getElementById('table').focus();
+    toast('Informe a mesa antes de enviar.');
+    return;
+  }
+
+  let items=Object.entries(cart).map(([name,qty])=>({
+    name,qty,price:menuItems.find(i=>i.name===name).price
+  }));
+
+  let order={
+    id:Date.now(),
+    table,
+    server:document.getElementById('server').value||'Não informado',
+    items,
+    note:document.getElementById('note').value.trim(),
+    created:new Date().toISOString(),
+    ready:false
+  };
+
+  orders.unshift(order);
+  save();
+  cart={};
+  document.getElementById('table').value='';
+  document.getElementById('note').value='';
+  renderMenu();
+  renderCart();
+  renderOrders();
+  toast('Pedido enviado para a cozinha!');
+  if('vibrate'in navigator)navigator.vibrate(100);
+}
+
+function markReady(id){
+  let o=orders.find(x=>x.id===id);
+  if(o){
+    o.ready=true;
+    o.readyAt=new Date().toISOString();
+    save();
+    renderOrders();
+    toast(`🔔 ${o.table}: pedido marcado como pronto!`);
+    if('vibrate'in navigator)navigator.vibrate([100,60,100]);
+  }
+}
+
+function save(){
+  localStorage.setItem('forno-orders',JSON.stringify(orders));
+}
+
+function renderOrders(){
+  let pending=orders.filter(x=>!x.ready).length;
+  document.getElementById('pending-count').textContent=pending?`(${pending})`:'';
+  document.getElementById('kitchen-summary').textContent=
+    `${pending} ${pending===1?'pedido pendente':'pedidos pendentes'}`;
+
+  let el=document.getElementById('orders');
+  if(!orders.length){
+    el.innerHTML='<div class="empty-orders">🍕<br><br>Nenhum pedido por enquanto.<br>Os pedidos enviados pelo garçom aparecem aqui.</div>';
+    return;
+  }
+
+  el.innerHTML=orders.map(o=>{
+    let time=new Date(o.created).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    return `<article class="order">
+      <div class="order-head">
+        <strong>📍 ${escapeHtml(o.table)}</strong>
+        <span class="status ${o.ready?'ready':''}">${o.ready?'✓ PRONTO':'EM PREPARO'}</span>
+      </div>
+      <div class="order-meta">${time} · Garçom: ${escapeHtml(o.server)}</div>
+      <div class="order-items">${o.items.map(i=>`<div><b>${i.qty}×</b> ${escapeHtml(i.name)} — ${brl(i.price*i.qty)}</div>`).join('')}</div>
+      ${o.note?`<div class="order-note">📝 ${escapeHtml(o.note)}</div>`:''}
+      <div class="order-total">Total: ${brl(o.items.reduce((s,i)=>s+i.price*i.qty,0))}</div>
+      <button onclick="markReady(${o.id})" ${o.ready?'disabled':''}>${o.ready?'Pedido pronto':'Marcar como pronto'}</button>
+    </article>`;
+  }).join('');
+}
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[char]);
+}
+
+function showTab(tab){
+  document.getElementById('waiter').classList.toggle('hidden',tab!=='waiter');
+  document.getElementById('kitchen').classList.toggle('hidden',tab!=='kitchen');
+  document.getElementById('tab-waiter').classList.toggle('active',tab==='waiter');
+  document.getElementById('tab-kitchen').classList.toggle('active',tab==='kitchen');
+}
+
+function toast(message){
+  let el=document.getElementById('toast');
+  el.textContent=message;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+renderCategories();
+renderMenu();
+renderCart();
+renderOrders();
+</script>
+</body>
+</html>
